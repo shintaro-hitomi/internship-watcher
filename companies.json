@@ -1,0 +1,257 @@
+{
+  "_comment": [
+    "監視対象の企業リスト。urls には新卒採用/インターンシップの一覧ページを入れる。",
+    "URL を追加・修正したら `python main.py verify` で到達性と本文量を確認できる。",
+    "note は動作に影響しないメモ。enabled を false にすると監視から外れる。",
+    "2026-08-14 時点で全URLの到達性を実測済み。"
+  ],
+  "defaults": {
+    "request_interval_sec": 2.5,
+    "timeout_sec": 25,
+    "respect_robots": true
+  },
+  "companies": [
+    {
+      "name": "NTTデータ",
+      "urls": ["https://nttdata-recruit.com/event/internship.html"],
+      "enabled": true,
+      "note": "新卒採用サイトのイベント/インターン一覧。本文量・抽出とも良好。"
+    },
+    {
+      "name": "野村総合研究所(NRI)",
+      "urls": ["https://www.nri.com/jp/recruit"],
+      "enabled": true,
+      "note": "要確認：/recruit 配下は www.nri.com/jp にリダイレクトされる。採用マイページ側に情報がある可能性。"
+    },
+    {
+      "name": "伊藤忠テクノソリューションズ(CTC)",
+      "urls": [
+        "https://www.ctc-g.co.jp/recruit/newgrads/",
+        "https://www.ctc-g.co.jp/recruit/newgrads/academy/"
+      ],
+      "enabled": true,
+      "note": "academy/ がインターンシップページ。"
+    },
+    {
+      "name": "日立製作所",
+      "urls": ["https://www.hitachi.co.jp/recruit/internship/index.html"],
+      "enabled": true
+    },
+    {
+      "name": "NEC",
+      "urls": [
+        "https://jpn.nec.com/recruit/newgraduate/event.html",
+        "https://jpn.nec.com/recruit/newgraduate/internship/index.html"
+      ],
+      "enabled": true,
+      "note": "event.html がイベント&インターンシップ一覧。"
+    },
+    {
+      "name": "日鉄ソリューションズ",
+      "urls": ["https://www.nssol.nipponsteel.com/recruiting/"],
+      "enabled": true
+    },
+    {
+      "name": "オービック",
+      "urls": ["https://www.obic.co.jp/recruit/newgraduate/"],
+      "enabled": true
+    },
+    {
+      "name": "電通総研(旧ISID)",
+      "urls": ["https://www.dentsusoken.com/saiyo/application/"],
+      "enabled": true,
+      "note": "要確認：新卒採用サイトは本文が少なめ。詳細はマイページ側の可能性。"
+    },
+    {
+      "name": "SCSK",
+      "urls": ["https://www.scsk.jp/recruit/saiyo/"],
+      "enabled": true,
+      "note": "本文量が多く抽出しやすい。"
+    },
+    {
+      "name": "日立システムズ",
+      "urls": ["https://www.hitachi-systems.com/recruit/"],
+      "enabled": true,
+      "note": "要確認：JavaScript描画のため本文がほとんど取得できない。"
+    },
+    {
+      "name": "NTTコムウェア",
+      "urls": ["https://www.nttcom.co.jp/employ/recruit/internship/"],
+      "enabled": true,
+      "note": "NTTドコモソリューションズへ社名変更。インターンページは抽出良好。"
+    },
+    {
+      "name": "大塚商会",
+      "urls": [
+        "https://jinzai.otsuka-shokai.co.jp/shinsotsu/event/internship2028/",
+        "https://jinzai.otsuka-shokai.co.jp/shinsotsu/"
+      ],
+      "enabled": true,
+      "note": "卒業年が変わったら internship2028 の部分を更新すること。"
+    },
+    {
+      "name": "都築電気",
+      "urls": ["https://www.tsuzuki.co.jp/recruit/newgraduate/"],
+      "enabled": true
+    },
+    {
+      "name": "三菱総合研究所",
+      "urls": ["https://www.mri.co.jp/company/recruit/information/internship.html"],
+      "enabled": true,
+      "note": "本文量が多く抽出しやすい。"
+    },
+    {
+      "name": "TIS",
+      "urls": ["https://www.tisi.jp/recruit/"],
+      "enabled": true,
+      "note": "TIS INTEC グループ共通の採用サイト。"
+    },
+    {
+      "name": "トヨタシステムズ",
+      "urls": ["https://www.toyotasystems.com/recruit/"],
+      "enabled": true
+    },
+    {
+      "name": "JSOL",
+      "urls": ["https://www.jsol.co.jp/recruit/"],
+      "enabled": true,
+      "note": "要確認：JavaScript描画のため本文がほとんど取得できない。"
+    },
+    {
+      "name": "日立ソリューションズ",
+      "urls": ["https://www.hitachi-solutions.co.jp/recruit/newgraduates/"],
+      "enabled": true
+    },
+    {
+      "name": "ニッセイ情報テクノロジー",
+      "urls": ["https://www.nissay-it.co.jp/recruit/new/"],
+      "enabled": true
+    },
+    {
+      "name": "丸紅情報システムズ(丸紅I-DIGIO)",
+      "urls": ["https://www.marubeni-idigio.com/recruit/"],
+      "enabled": true,
+      "note": "丸紅I-DIGIOグループとして採用を統合。"
+    },
+    {
+      "name": "NECネッツエスアイ",
+      "urls": ["https://www.nesic.co.jp/recruit/index.html"],
+      "enabled": true,
+      "note": "要確認：JavaScript描画のため本文がほとんど取得できない。"
+    },
+    {
+      "name": "みずほリサーチ&テクノロジーズ",
+      "urls": ["https://www.mizuho-rt.co.jp/recruit/new/"],
+      "enabled": false,
+      "note": "サイト全体がボットを403で拒否するため監視対象から除外。ブラウザで手動確認すること。"
+    },
+    {
+      "name": "富士通",
+      "urls": ["https://www.fujitsu.com/jp/about/careers/new-graduates/"],
+      "enabled": true,
+      "note": "要確認：global.fujitsu のトップにリダイレクトされる。採用マイページ側に情報がある可能性。"
+    },
+    {
+      "name": "アクセンチュア",
+      "urls": ["https://www.accenture.com/jp-ja/careers"],
+      "enabled": true
+    },
+    {
+      "name": "東京海上日動システムズ",
+      "urls": ["https://www.tmn-systems.jp/"],
+      "enabled": true,
+      "note": "要確認：本文が少なめ。新卒向けの個別ページは未特定。"
+    },
+    {
+      "name": "日本IBM",
+      "urls": ["https://www.ibm.com/jp-ja/careers/internships/programs"],
+      "enabled": true,
+      "note": "本文量が非常に多い。"
+    },
+    {
+      "name": "NTTデータアイ",
+      "urls": ["https://www.nttd-i.co.jp/recruit/newgraduate/"],
+      "enabled": true,
+      "note": "ドメインは nttd-i.co.jp（nttdata-i.co.jp ではない）。"
+    },
+    {
+      "name": "日本総合研究所",
+      "urls": ["https://www.jri-career.com/internship.html"],
+      "enabled": true,
+      "note": "学生向けサイト jri-career.com。抽出精度が最も高い部類。"
+    },
+    {
+      "name": "三井情報",
+      "urls": ["https://www.mki.co.jp/recruit/"],
+      "enabled": true
+    },
+    {
+      "name": "兼松エレクトロニクス",
+      "urls": ["https://www.kel.co.jp/recruit/"],
+      "enabled": true,
+      "note": "要確認：本文が少なめ。"
+    },
+    {
+      "name": "アビームコンサルティング",
+      "urls": [
+        "https://www.abeam.com/jp/ja/recruit/newgrad/",
+        "https://www.abeam.com/jp/ja/recruit/newgrad/internship/"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "ソニーグローバルソリューションズ",
+      "urls": ["https://www.sonyglobalsolutions.jp/information/"],
+      "enabled": true,
+      "note": "応募はソニーグループ共通マイページ(recruit.sony.co.jp)経由。"
+    },
+    {
+      "name": "コベルコシステム",
+      "urls": ["https://www.kobelcosys.co.jp/recruit/"],
+      "enabled": true
+    },
+    {
+      "name": "富士フイルムビジネスイノベーション",
+      "urls": ["https://careers.fujifilm.com/graduates/group/fb.html"],
+      "enabled": true
+    },
+    {
+      "name": "MS&ADシステムズ",
+      "urls": [
+        "https://www.ms-ad-systems-recruit.com/",
+        "https://www.ms-ad-systems.com/ja/recruit-news.html"
+      ],
+      "enabled": true,
+      "note": "ドメインは ms-ad-systems.com（.co.jp ではない）。recruit-news は採用ニュース一覧。"
+    },
+    {
+      "name": "インテック",
+      "urls": ["https://www.tisi.jp/recruit/"],
+      "enabled": false,
+      "note": "2026年7月1日にTISと統合。採用サイトはTISと同一のため重複通知を避けて無効化。"
+    },
+    {
+      "name": "JFEシステムズ",
+      "urls": ["https://www.jfe-systems.com/recruit/"],
+      "enabled": true,
+      "note": "要確認：JavaScript描画のため本文がほとんど取得できない。"
+    },
+    {
+      "name": "パナソニック(グループ新卒採用)",
+      "urls": ["https://recruit.jpn.panasonic.com/internship/"],
+      "enabled": true,
+      "note": "パナソニックグループ共通のインターン一覧。事業会社別ページは403で取得不可。"
+    },
+    {
+      "name": "キヤノンITソリューションズ",
+      "urls": ["https://www.canon-its.co.jp/corporate/recruit/"],
+      "enabled": true,
+      "note": "要確認：本文が少なめ。"
+    },
+    {
+      "name": "アイ・エス・ビー",
+      "urls": ["https://www.isb.co.jp/jinji_saiyou/recruit/graduate.html"],
+      "enabled": true
+    }
+  ]
+}
